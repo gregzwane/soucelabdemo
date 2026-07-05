@@ -1,6 +1,7 @@
 package steps;
 
 import io.cucumber.java.en.*;
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import pages.*;
@@ -64,6 +65,14 @@ public class PurchaseJourneySteps {
 
     @Then("the cart should contain exactly {int} items")
     public void the_cart_should_contain_exactly_items(Integer expectedCount) {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        driver.getWindowHandles();
+        driver.switchTo().window(driver.getWindowHandle());
+
         Assert.assertEquals(cartPage.getCartItemCount(), expectedCount.intValue(), "Cart item count mismatch");
     }
 
